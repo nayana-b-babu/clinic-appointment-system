@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body class="register-page">
+
+
+    <div class="page-center">
+        <div class="register-box">
+            <h2>Register</h2>
+
+            <form method="post">
+                <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" name="username" placeholder="Username" required>
+            </div>
+
+            <!-- 🔒 Password -->
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+
+            <!-- Role -->
+            <select name="role" required style="width:100%; padding:8px; margin-bottom:15px;">
+                <option value="">Select Role</option>
+                <option value="user">Patient</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <button type="submit" class="register-btn">Register</button>
+
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

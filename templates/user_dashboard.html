@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="center-text">
+    😊 Book your appointments
+</div>
+
+
+
+<div class="dashboard">
+    <h2>User Dashboard</h2>
+
+    <form method="post">
+        <label for="date">📅 Date</label>
+        <input type="date" id="date" name="date" required>
+
+        <label for="time">⏰ Time</label>
+        <input type="time" id="time" name="time" required>
+
+        <button type="submit">Book Appointment</button>
+    </form>
+
+    <h3>Your Appointments</h3>
+    <ul>
+    {% for a in appointments %}
+        <li>{{ a[2] }} {{ a[3] }} - {{ a[4] }}</li>
+    {% endfor %}
+    </ul>
+
+    <a href="/logout">Logout</a>
+</div>
+
+</body>
+</html>

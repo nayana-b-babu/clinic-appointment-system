@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="admin-page">
+
+<div class="admin-header">
+    <h2>Admin Dashboard</h2>
+    <a href="/logout" class="logout">Logout</a>
+</div>
+
+<hr>
+
+<div class="container">
+{% if appointments %}
+<table>
+    <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for appt in appointments %}
+    <tr>
+        <td>{{ appt[0] }}</td>
+        <td>{{ appt[1] }}</td>
+        <td>{{ appt[2] }}</td>
+        <td>{{ appt[3] }}</td>
+        <td>{{ appt[4] }}</td>
+        <td>
+            {% if appt[4] != "Confirmed" %}
+                <a href="/update/{{ appt[0] }}" class="confirm">Confirm</a>
+            {% else %}
+                ✔
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p class="no-data">No appointments found.</p>
+{% endif %}
+</div>
+
+</body>
+</html>
